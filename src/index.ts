@@ -34,7 +34,8 @@ function shuffle<T>(_arr: T[]): T[] {
 export const colors = _colors as Color[]
 
 export function getColors(name: string) {
-  if (name === 'random')
+  const keyword = name.toLocaleLowerCase()
+  if (keyword === 'random')
     return shuffle(colors)
-  return colors.filter(i => i.names.includes(name))
+  return colors.filter(i => i.names.some(n => n.toLocaleLowerCase().includes(keyword)))
 }
