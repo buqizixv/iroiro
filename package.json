@@ -23,6 +23,7 @@
   ],
   "scripts": {
     "dev": "esno src/cli.ts",
+    "test": "vitest run",
     "build": "esno scripts/build.ts && tsup src/cli.ts src/index.ts --format cjs,esm --dts --minify",
     "prepare": "npm run build",
     "release": "npx bumpp --commit --tag --push && npm publish",
@@ -41,6 +42,7 @@
     "eslint": "^7.10.0",
     "esno": "^0.2.0",
     "tsup": "^3.7.0",
-    "typescript": "^4.0.3"
+    "typescript": "^4.0.3",
+    "vitest": "^1.6.0"
   }
 }

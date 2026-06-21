@@ -2,7 +2,8 @@ import chalk from 'chalk'
 import { getColors, colors } from './index'
 
 const input = (process.argv[2] || '').trim().toLocaleLowerCase()
-const limit = +(process.argv[3]) || (input ? 15 : -1)
+const raw = +(process.argv[3])
+const limit = Number.isNaN(raw) ? (input ? 15 : -1) : raw
 
 let items = input ? getColors(input) : colors
 
